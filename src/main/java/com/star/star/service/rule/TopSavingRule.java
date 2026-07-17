@@ -1,5 +1,7 @@
 package com.star.star.service.rule;
 
+import com.star.star.enums.ProductType;
+import com.star.star.enums.TransactionType;
 import com.star.star.model.ProductRecommendation;
 import com.star.star.repository.RecommendationRepository;
 import org.springframework.stereotype.Component;
@@ -24,14 +26,14 @@ public class TopSavingRule implements RecommendationRuleSet {
     @Override
     public Optional<ProductRecommendation> evaluate(UUID userId) {
 
-        boolean hasDebit = repository.usesAnyProductWithType(userId, "DEBIT");
+        boolean hasDebit = repository.isUserOfProduct(userId, ProductType.DEBIT);
         if (!hasDebit) {
             return Optional.empty();
         }
 
 
-        BigDecimal debitDeposits = repository.getDepositSumByProductType(userId, "DEBIT");
-        BigDecimal savingDeposits = repository.getDepositSumByProductType(userId, "SAVING");
+        BigDecimal debitDeposits = repository.getTransactionSum(userId, ProductType.DEBIT, TransactionType.DEPOSIT);
+        BigDecimal savingDeposits = repository.getTransactionSum(userId, ProductType.SAVING, TransactionType.DEPOSIT);
 
         boolean condition2 = debitDeposits.compareTo(new BigDecimal("50000")) >= 0 ||
                 savingDeposits.compareTo(new BigDecimal("50000")) >= 0;
@@ -40,12 +42,12 @@ public class TopSavingRule implements RecommendationRuleSet {
         }
 
 
-        BigDecimal debitWithdraws = repository.getWithdrawSumByProductType(userId, "DEBIT");
+        BigDecimal debitWithdraws = repository.getTransactionSum(userId, ProductType.DEBIT, TransactionType.WITHDRAW);
         if (debitDeposits.compareTo(debitWithdraws) <= 0) {
             return Optional.empty();
         }
 
-        // Все правила выполнены
+
         return Optional.of(new ProductRecommendation(PRODUCT_ID, PRODUCT_NAME, PRODUCT_TEXT));
     }
 }

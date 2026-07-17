@@ -1,5 +1,7 @@
 package com.star.star.service.rule;
 
+import com.star.star.enums.ProductType;
+import com.star.star.enums.TransactionType;
 import com.star.star.model.ProductRecommendation;
 import com.star.star.repository.RecommendationRepository;
 import org.springframework.stereotype.Component;
@@ -24,19 +26,19 @@ public class Invest500Rule implements RecommendationRuleSet {
     @Override
     public Optional<ProductRecommendation> evaluate(UUID userId) {
 
-        boolean hasDebit = repository.usesAnyProductWithType(userId, "DEBIT");
+        boolean hasDebit = repository.isUserOfProduct(userId, ProductType.DEBIT);
         if (!hasDebit) {
             return Optional.empty();
         }
 
 
-        boolean hasInvest = repository.usesAnyProductWithType(userId, "INVEST");
+        boolean hasInvest = repository.isUserOfProduct(userId, ProductType.INVEST);
         if (hasInvest) {
             return Optional.empty();
         }
 
 
-        BigDecimal savingDeposits = repository.getDepositSumByProductType(userId, "SAVING");
+        BigDecimal savingDeposits = repository.getTransactionSum(userId, ProductType.SAVING, TransactionType.DEPOSIT);
         if (savingDeposits.compareTo(new BigDecimal("1000")) <= 0) {
             return Optional.empty();
         }

@@ -1,5 +1,7 @@
 package com.star.star.service.rule;
 
+import com.star.star.enums.ProductType;
+import com.star.star.enums.TransactionType;
 import com.star.star.model.ProductRecommendation;
 import com.star.star.repository.RecommendationRepository;
 import org.springframework.stereotype.Component;
@@ -24,14 +26,14 @@ public class SimpleCreditRule implements RecommendationRuleSet {
     @Override
     public Optional<ProductRecommendation> evaluate(UUID userId) {
 
-        boolean hasCredit = repository.usesAnyProductWithType(userId, "CREDIT");
+        boolean hasCredit = repository.isUserOfProduct(userId, ProductType.CREDIT);
         if (hasCredit) {
             return Optional.empty();
         }
 
 
-        BigDecimal debitDeposits = repository.getDepositSumByProductType(userId, "DEBIT");
-        BigDecimal debitWithdraws = repository.getWithdrawSumByProductType(userId, "DEBIT");
+        BigDecimal debitDeposits = repository.getTransactionSum(userId, ProductType.DEBIT, TransactionType.DEPOSIT);
+        BigDecimal debitWithdraws = repository.getTransactionSum(userId, ProductType.DEBIT, TransactionType.WITHDRAW);
         if (debitDeposits.compareTo(debitWithdraws) <= 0) {
             return Optional.empty();
         }

@@ -20,6 +20,7 @@ public class RecommendationRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+
     @Cacheable(value = "userOfCache", key = "#userId.toString() + '_' + #productType")
     public boolean isUserOfProduct(UUID userId, ProductType productType) {
         String sql = """
@@ -31,6 +32,7 @@ public class RecommendationRepository {
                 """;
         return Boolean.TRUE.equals(jdbcTemplate.queryForObject(sql, Boolean.class, userId, productType.name()));
     }
+
 
     @Cacheable(value = "activeUserOfCache", key = "#userId.toString() + '_' + #productType")
     public boolean isActiveUserOfProduct(UUID userId, ProductType productType) {
@@ -44,6 +46,7 @@ public class RecommendationRepository {
         return Boolean.TRUE.equals(jdbcTemplate.queryForObject(sql, Boolean.class, userId, productType.name()));
     }
 
+
     @Cacheable(value = "transactionSumCache", key = "#userId.toString() + '_' + #productType + '_' + #transactionType")
     public BigDecimal getTransactionSum(UUID userId, ProductType productType, TransactionType transactionType) {
         String sql = """
@@ -54,8 +57,10 @@ public class RecommendationRepository {
                 AND p.type = ?
                 AND t.type = ?
                 """;
-        return jdbcTemplate.queryForObject(sql, BigDecimal.class, userId, productType.name(), transactionType.name());
+        return jdbcTemplate.queryForObject(sql, BigDecimal.class,
+                userId, productType.name(), transactionType.name());
     }
+
 
     public boolean compareTransactionSum(UUID userId, ProductType productType,
                                          TransactionType transactionType,
@@ -65,7 +70,8 @@ public class RecommendationRepository {
         return compareBigDecimals(sum, operator, compareValue);
     }
 
-    @Cacheable(value = "transactionSumCompareCache", key = "#userId.toString() + '_' + #productType + '_' + #operator + '_' + #compareValue")
+
+    @Cacheable(value = "transactionSumCompareCache", key = "#userId.toString() + '_' + #productType + '_' + #transactionType + '_' + #operator + '_' + #compareValue")
     public boolean compareTransactionSumWithCache(UUID userId, ProductType productType,
                                                   TransactionType transactionType,
                                                   ComparisonOperator operator,
@@ -73,11 +79,13 @@ public class RecommendationRepository {
         return compareTransactionSum(userId, productType, transactionType, operator, compareValue);
     }
 
+
     public boolean compareDepositWithWithdraw(UUID userId, ProductType productType, ComparisonOperator operator) {
         BigDecimal depositSum = getTransactionSum(userId, productType, TransactionType.DEPOSIT);
         BigDecimal withdrawSum = getTransactionSum(userId, productType, TransactionType.WITHDRAW);
         return compareBigDecimals(depositSum, operator, withdrawSum);
     }
+
 
     private boolean compareBigDecimals(BigDecimal value1, ComparisonOperator operator, BigDecimal value2) {
         int comparison = value1.compareTo(value2);
@@ -88,5 +96,26 @@ public class RecommendationRepository {
             case GE -> comparison >= 0;
             case LE -> comparison <= 0;
         };
+    }
+
+
+    @Deprecated
+    public boolean usesAnyProductWithType(UUID userId, String productType) {
+        return isUserOfProduct(userId, ProductType.valueOf(productType));
+    }
+
+    @Deprecated
+    public boolean doesNotUseProductType(UUID userId, String productType) {
+        return !isUserOfProduct(userId, ProductType.valueOf(productType));
+    }
+
+    @Deprecated
+    public BigDecimal getDepositSumByProductType(UUID userId, String productType) {
+        return getTransactionSum(userId, ProductType.valueOf(productType), TransactionType.DEPOSIT);
+    }
+
+    @Deprecated
+    public BigDecimal getWithdrawSumByProductType(UUID userId, String productType) {
+        return getTransactionSum(userId, ProductType.valueOf(productType), TransactionType.WITHDRAW);
     }
 }
