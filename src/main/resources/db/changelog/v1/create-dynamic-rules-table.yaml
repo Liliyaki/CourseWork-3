@@ -1,0 +1,75 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-dynamic-rules-table
+      author: star-bank
+      changes:
+        - createTable:
+            tableName: dynamic_rules
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: product_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_text
+                  type: TEXT
+
+        - createTable:
+            tableName: rule_queries
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: rule_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_rule_query_rule
+                    references: dynamic_rules(id)
+              - column:
+                  name: query_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: negate
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: rule_query_arguments
+            columns:
+              - column:
+                  name: query_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_argument_query
+                    references: rule_queries(id)
+              - column:
+                  name: argument
+                  type: VARCHAR(255)
+              - column:
+                  name: order_index
+                  type: INT
+                  defaultValue: 0

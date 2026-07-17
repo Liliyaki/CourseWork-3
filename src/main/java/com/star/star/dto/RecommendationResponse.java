@@ -1,10 +1,15 @@
 package com.star.star.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.List;
 import java.util.UUID;
 
 public class RecommendationResponse {
+
+    @JsonProperty("user_id")
     private UUID userId;
+
     private List<RecommendationItem> recommendations;
 
     public RecommendationResponse() {
@@ -32,8 +37,14 @@ public class RecommendationResponse {
     }
 
     public static class RecommendationItem {
+
+        @JsonProperty("name")
         private String name;
+
+        @JsonProperty("id")
         private String id;
+
+        @JsonProperty("text")
         private String text;
 
         public RecommendationItem() {

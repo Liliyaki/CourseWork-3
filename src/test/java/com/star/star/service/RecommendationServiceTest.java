@@ -1,86 +1,61 @@
 package com.star.star.service;
 
-import com.star.star.dto.RecommendationResponse;
-import com.star.star.model.ProductRecommendation;
-import com.star.star.service.rule.RecommendationRuleSet;
-import org.junit.jupiter.api.BeforeEach;
+import com.star.star.dto.DynamicRuleRequest;
+import com.star.star.dto.DynamicRuleResponse;
+import com.star.star.entity.DynamicRule;
+import com.star.star.repository.DynamicRuleRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class RecommendationServiceTest {
+@ExtendWith(MockitoExtension.class)
+class DynamicRuleServiceTest {
 
     @Mock
-    private RecommendationRuleSet rule1;
-
-    @Mock
-    private RecommendationRuleSet rule2;
-
-    @Mock
-    private RecommendationRuleSet rule3;
+    private DynamicRuleRepository ruleRepository;
 
     @InjectMocks
-    private RecommendationService service;
-
-    private UUID userId;
-    private ProductRecommendation product1;
-    private ProductRecommendation product2;
-
-    @BeforeEach
-    void setUp() {
-        MockitoAnnotations.openMocks(this);
-        userId = UUID.randomUUID();
-        product1 = new ProductRecommendation(
-                UUID.randomUUID(),
-                "Product 1",
-                "Description 1"
-        );
-        product2 = new ProductRecommendation(
-                UUID.randomUUID(),
-                "Product 2",
-                "Description 2"
-        );
-
-
-        service = new RecommendationService();
-    }
+    private DynamicRuleService ruleService;
 
     @Test
-    void testGetRecommendations_WithRecommendations() {
-        when(rule1.evaluate(userId)).thenReturn(Optional.of(product1));
-        when(rule2.evaluate(userId)).thenReturn(Optional.empty());
-        when(rule3.evaluate(userId)).thenReturn(Optional.of(product2));
+    void testCreateRule() {
 
-        RecommendationResponse response = service.getRecommendations(userId);
+        DynamicRuleRequest request = new DynamicRuleRequest();
+        request.setProductName("Test Product");
+        request.setProductId(UUID.randomUUID());
+        request.setProductText("Test Description");
+
+        DynamicRuleRequest.RuleQueryDto query = new DynamicRuleRequest.RuleQueryDto();
+        query.setQuery("USER_OF");
+        query.setArguments(List.of("DEBIT"));
+        query.setNegate(false);
+        request.setRule(List.of(query));
+
+
+        when(ruleRepository.save(any(DynamicRule.class))).thenAnswer(invocation -> {
+            DynamicRule rule = invocation.getArgument(0);
+            rule.setId(UUID.randomUUID());
+            return rule;
+        });
+
+
+        DynamicRuleResponse response = ruleService.createRule(request);
+
 
         assertNotNull(response);
-        assertEquals(userId, response.getUserId());
-        assertEquals(2, response.getRecommendations().size());
+        assertNotNull(response.getId());
+        assertEquals(request.getProductName(), response.getProductName());
+        assertEquals(request.getProductId(), response.getProductId());
+        assertEquals(1, response.getRule().size());
 
-        RecommendationResponse.RecommendationItem item1 = response.getRecommendations().get(0);
-        assertEquals(product1.getProductName(), item1.getName());
-        assertEquals(product1.getProductId().toString(), item1.getId());
-        assertEquals(product1.getProductText(), item1.getText());
-    }
-
-    @Test
-    void testGetRecommendations_NoRecommendations() {
-        when(rule1.evaluate(userId)).thenReturn(Optional.empty());
-        when(rule2.evaluate(userId)).thenReturn(Optional.empty());
-        when(rule3.evaluate(userId)).thenReturn(Optional.empty());
-
-        RecommendationResponse response = service.getRecommendations(userId);
-
-        assertNotNull(response);
-        assertEquals(userId, response.getUserId());
-        assertTrue(response.getRecommendations().isEmpty());
+        verify(ruleRepository).save(any(DynamicRule.class));
     }
 }

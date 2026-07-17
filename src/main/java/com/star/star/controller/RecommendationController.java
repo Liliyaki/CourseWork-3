@@ -2,7 +2,6 @@ package com.star.star.controller;
 
 import com.star.star.dto.RecommendationResponse;
 import com.star.star.service.RecommendationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,17 +14,16 @@ import java.util.UUID;
 @RequestMapping("/recommendation")
 public class RecommendationController {
 
-    @Autowired
-    private RecommendationService recommendationService;
+    private final RecommendationService recommendationService;
+
+    public RecommendationController(RecommendationService recommendationService) {
+        this.recommendationService = recommendationService;
+    }
 
     @GetMapping("/{userId}")
     public ResponseEntity<RecommendationResponse> getRecommendations(@PathVariable String userId) {
-        try {
-            UUID userUuid = UUID.fromString(userId);
-            RecommendationResponse response = recommendationService.getRecommendations(userUuid);
-            return ResponseEntity.ok(response);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().build();
-        }
+        UUID userUuid = UUID.fromString(userId);
+        RecommendationResponse response = recommendationService.getRecommendations(userUuid);
+        return ResponseEntity.ok(response);
     }
 }
