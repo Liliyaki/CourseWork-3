@@ -9,6 +9,10 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Конфигурация кеширования с использованием Caffeine.
+ * Настроены кеши для различных типов запросов к базе данных.
+ */
 @Configuration
 @EnableCaching
 public class CacheConfig {
