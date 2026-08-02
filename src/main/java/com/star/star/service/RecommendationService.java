@@ -40,7 +40,7 @@ public class RecommendationService {
      * @return объект с рекомендациями
      */
     public RecommendationResponse getRecommendations(UUID userId) {
-        logger.debug("Getting recommendations for user: {}", userId);
+        logger.debug("Getting recommendations for user1: {}", userId);
         List<RecommendationResponse.RecommendationItem> recommendations = new ArrayList<>();
 
         // 1. Проверяем статические (фиксированные) правила
