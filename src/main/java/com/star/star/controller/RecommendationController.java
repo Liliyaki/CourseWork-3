@@ -38,7 +38,7 @@ public class RecommendationController {
      * @return список рекомендаций или пустой массив, если рекомендаций нет
      */
     @GetMapping("/{userId}")
-    @Operation(summary = "Получить рекомендации для пользователя")
+    @Operation(summary = "Получить рекомендации для пользователя1")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Успешное получение рекомендаций"),
             @ApiResponse(responseCode = "400", description = "Неверный формат userId"),

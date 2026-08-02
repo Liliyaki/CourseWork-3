@@ -55,7 +55,7 @@ public class RecommendationResponse {
         @JsonProperty("id")
         private String id;
 
-        @Schema(description = "Текстовое описание продукта")
+        @Schema(description = "Текстовое описание продукта1")
         @JsonProperty("text")
         private String text;
 

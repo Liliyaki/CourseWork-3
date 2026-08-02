@@ -6,5 +6,5 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface RecommendationRuleSet {
-    Optional<ProductRecommendation> evaluate(UUID userId);
+    Optional<ProductRecommendation> evaluate(UUID userId) ;
 }

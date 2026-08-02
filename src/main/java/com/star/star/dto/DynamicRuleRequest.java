@@ -11,7 +11,7 @@ public class DynamicRuleRequest {
 
 
     public String getProductName() {
-        return productName;
+        return productName ;
     }
 
     public void setProductName(String productName) {
