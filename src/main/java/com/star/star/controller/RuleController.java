@@ -35,7 +35,7 @@ public class RuleController {
      * @return созданное правило с присвоенным ID
      */
     @PostMapping
-    @Operation(summary = "Создать новое динамическое правило")
+    @Operation(summary = "Создать новое динамическое правило 1")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Правило успешно создано"),
             @ApiResponse(responseCode = "400", description = "Неверные данные запроса")

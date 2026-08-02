@@ -40,7 +40,7 @@ public class RuleExecutorService {
         return query.getNegate() ? !result : result;
     }
 
-    private boolean executeUserOfQuery(RuleQuery query, UUID userId) {
+    private boolean executeUserOfQuery( RuleQuery query, UUID userId) {
         String productTypeStr = query.getArguments().get(0);
         ProductType productType = ProductType.valueOf(productTypeStr);
         return repository.isUserOfProduct(userId, productType);
