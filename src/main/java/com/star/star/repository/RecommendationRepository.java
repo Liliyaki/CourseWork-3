@@ -50,7 +50,7 @@ public class RecommendationRepository {
     @Cacheable(value = "transactionSumCache", key = "#userId.toString() + '_' + #productType + '_' + #transactionType")
     public BigDecimal getTransactionSum(UUID userId, ProductType productType, TransactionType transactionType) {
         String sql = """
-                SELECT COALESCE(SUM(t.amount), 0)
+                SELECT  COALESCE(SUM(t.amount), 0)
                 FROM transaction t
                 JOIN product p ON t.product_id = p.id
                 WHERE t.user_id = ?
