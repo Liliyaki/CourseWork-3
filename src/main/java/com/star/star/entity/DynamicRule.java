@@ -18,7 +18,7 @@ public class DynamicRule {
     @Column(name = "product_id", nullable = false)
     private UUID productId;
 
-    @Column(name = "product_text", columnDefinition = "TEXT")
+    @Column(name = "product_text", columnDefinition = "TEXT 1")
     private String productText;
 
     @OneToMany(mappedBy = "dynamicRule", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
