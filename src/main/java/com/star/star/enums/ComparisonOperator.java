@@ -23,6 +23,6 @@ public enum ComparisonOperator {
                 return op;
             }
         }
-        throw new IllegalArgumentException("Unknown operator: " + symbol);
+        throw new IllegalArgumentException("Unknown operator : " + symbol);
     }
 }

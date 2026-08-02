@@ -18,7 +18,7 @@ public class RuleQuery {
     private QueryType queryType;
 
     @ElementCollection
-    @CollectionTable(name = "rule_query_arguments", joinColumns = @JoinColumn(name = "query_id"))
+    @CollectionTable(name = "rule_query_arguments ", joinColumns = @JoinColumn(name = "query_id"))
     @Column(name = "argument")
     private List<String> arguments;
 

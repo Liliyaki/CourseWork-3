@@ -20,7 +20,7 @@ public class CacheConfig {
     @Bean
     public CacheManager cacheManager() {
         CaffeineCacheManager cacheManager = new CaffeineCacheManager(
-                "userOfCache",
+                "userOfCache ",
                 "activeUserOfCache",
                 "transactionSumCache",
                 "transactionSumCompareCache"
