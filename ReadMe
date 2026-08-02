@@ -1,0 +1,39 @@
+# Bank Recommendation System
+
+[![Java](https://img.shields.io/badge/Java-17-blue.svg)](https://adoptium.net/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.1.5-green.svg)](https://spring.io/projects/spring-boot)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+##  О проекте
+
+**Bank Recommendation System** — это микросервис для персонализированных рекомендаций банковских продуктов клиентам банка "Стар". Система анализирует транзакционную историю пользователей и предлагает подходящие банковские продукты на основе статических и динамических правил.
+
+###  Основные возможности
+
+- Получение персонализированных рекомендаций для пользователей
+- Управление динамическими правилами рекомендаций (CRUD)
+- Кеширование результатов запросов для повышения производительности
+- Поддержка статических правил из первого ТЗ
+- REST API с документацией OpenAPI (Swagger)
+
+### 🛠️ Стек технологий
+
+| Компонент | Технология |
+|-----------|------------|
+| Язык программирования | Java 17 |
+| Фреймворк | Spring Boot 3.1.5 |
+| База данных (транзакции) | H2 (Read-Only) |
+| База данных (правила) | PostgreSQL 15 |
+| Кеширование | Caffeine Cache |
+| Миграции БД | Liquibase |
+| Сборка | Maven |
+| Контейнеризация | Docker / Docker Compose |
+| Документация API | OpenAPI 3.0 (Swagger) |
+
+##  Документация
+
+- [Архитектура проекта](wiki/architecture.md)
+- [Требования](wiki/requirements.md)
+- [Инструкция по развертыванию](wiki/deployment.md)
+- [REST API Документация](wiki/api-documentation.md)
+
